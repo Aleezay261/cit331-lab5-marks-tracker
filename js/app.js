@@ -17,7 +17,7 @@ const sorters = {
 
 function visibleRecords() {
   const list = view.course === "all"
-    ? [...records]
+    ? records
     : records.filter(r => r.course === view.course);
   return list.sort(sorters[view.sort]);
 }

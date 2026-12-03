@@ -22,4 +22,6 @@ Answer: When 0 is a real value, like a mark of 0. ?? keeps 0, but || replaces it
 Answer: SyntaxError.
 
 5. localStorage can only keep text. How do JSON.stringify and JSON.parse solve this?
-Answer: JSON.stringify turns an object into text so it can be saved, and JSON.parse turns the text back into an object.
+Answer: JSON.stringify turns an object into text so it can be saved, and JSON.parse turns the text back into an object.## Sorting
+
+(Write one sentence in your own words: what happened to records[0].id and why.)
