@@ -42,3 +42,25 @@ show("N3 index of id 7", sampleData.findIndex(r => r.id === 7));
 show("N4 any below 50%", sampleData.some(r => pct(r) < 50));
 show("N5 all have a date", sampleData.every(r => r.date !== ""));
 show("N6 all above 50%", sampleData.every(r => pct(r) >= 50));
+// ---------- O. sort: always sort a copy ----------
+const byPercent = [...sampleData].sort((a, b) => pct(b) - pct(a));
+show("O1 top three", byPercent.slice(0, 3).map(r => `${r.course} ${r.type} ${pct(r)}%`));
+
+const byDate = [...sampleData].sort((a, b) => a.date.localeCompare(b.date));
+show("O2 earliest", byDate[0].date);
+show("O3 original first id still", sampleData[0].id);
+
+show("O4 default sort of numbers", [10, 9, 100, 1].sort());
+show("O5 numeric sort", [10, 9, 100, 1].sort((a, b) => a - b));
+// ---------- P. chaining ----------
+const citAverage = sampleData
+  .filter(r => r.course === "CIT331")
+  .map(pct)
+  .reduce((sum, p, index, all) => sum + p / all.length, 0);
+show("P1 CIT331 average", Math.round(citAverage));
+
+const quizTotal = sampleData
+  .filter(r => r.type === "Quiz")
+  .map(r => r.obtained)
+  .reduce((sum, n) => sum + n, 0);
+show("P2 quiz marks obtained", quizTotal);
