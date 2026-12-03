@@ -17,7 +17,7 @@ const sorters = {
 
 function visibleRecords() {
   const list = view.course === "all"
-    ? records
+    ? [...records]
     : records.filter(r => r.course === view.course);
   return list.sort(sorters[view.sort]);
 }
@@ -148,25 +148,53 @@ form.addEventListener("submit", (event) => {
     total: Number(data.total),
     date: data.date,
   });
+
   saveRecords(records);
-  form.reset();
   form.reset();
   formMessage.textContent = "Record added.";
   render();
 });
 
-    <section class="panel" aria-labelledby="data-title">
-      <h2 id="data-title">Backup and restore</h2>
-      <div class="actions">
-        <button type="button" class="btn" id="export-json">Export JSON</button>
-        <button type="button" class="btn secondary" id="import-json">Import JSON</button>
-        <button type="button" class="btn secondary" id="reset-sample">Load sample data</button>
-        <button type="button" class="btn danger" id="clear-all">Clear all</button>
-      </div>
-      <label for="json-box">JSON data</label>
-      <textarea id="json-box" rows="8" spellcheck="false"></textarea>
-      <p id="data-message" role="status"></p>
-    </section>
+// ---------- Remove, clear, export and import ----------
+body.addEventListener("click", (event) => {
+  const button = event.target.closest(".remove");
+  if (!button) return;
+  const id = Number(button.dataset.id);
+  records = records.filter(r => r.id !== id);
+  saveRecords(records);
+  render();
+});
 
+const jsonBox = document.querySelector("#json-box");
+const dataMessage = document.querySelector("#data-message");
+
+document.querySelector("#export-json").addEventListener("click", () => {
+  jsonBox.value = JSON.stringify(records, null, 2);
+  dataMessage.textContent = `Exported ${records.length} records.`;
+});
+
+document.querySelector("#import-json").addEventListener("click", () => {
+  const result = parseImport(jsonBox.value);
+  dataMessage.textContent = result.message;
+  if (!result.ok) return;
+  records = result.records;
+  saveRecords(records);
+  render();
+});
+
+document.querySelector("#reset-sample").addEventListener("click", () => {
+  records = [...sampleData];
+  saveRecords(records);
+  render();
+  dataMessage.textContent = "Sample data loaded.";
+});
+
+document.querySelector("#clear-all").addEventListener("click", () => {
+  if (!confirm("Delete all records?")) return;
+  records = [];
+  saveRecords(records);
+  render();
+  dataMessage.textContent = "All records deleted.";
+});
 
 render();
